@@ -783,9 +783,9 @@
       .replace(/[\\/:*?"<>|]+/g, '')
       .replace(/\s+/g, ' ')
       .trim() || fallback;
+    const phoneModel = safeFilenamePart(data.productName, 'Phone Model');
     const customerName = safeFilenamePart(data.customerName, 'Customer');
-    const customerMobile = safeFilenamePart(data.customerMobile, 'No Mobile');
-    const filename = `Aghanims Receipt - ${customerName} - ${customerMobile}.pdf`;
+    const filename = `${phoneModel} - ${customerName}.pdf`;
     if (window.html2pdf) {
       const opt = {
         margin: 0,
