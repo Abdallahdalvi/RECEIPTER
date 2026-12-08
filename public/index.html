@@ -378,7 +378,7 @@
       <div class="preview-footer no-print">
         <button class="btn btn-gold" id="saveReceipt">Save Receipt</button>
         <button class="btn btn-primary" id="downloadPdf">Download PDF</button>
-        <button class="btn" id="printReceipt">Print / Save PDF</button>
+        <button class="btn" id="printReceipt">Save PDF</button>
       </div>
       <p class="small-note no-print">PDF output is A4 and follows the layout of your reference receipt.</p>
     </section>
@@ -801,8 +801,6 @@
     }
   }
 
-  function printReceipt() { window.print(); }
-
   // Wire up fields.
   document.querySelectorAll('input, textarea, select').forEach(el => {
     el.addEventListener('input', () => {
@@ -817,7 +815,7 @@
   $('resetAll').addEventListener('click', resetAll);
   $('saveReceipt').addEventListener('click', () => saveReceiptToHistory(true));
   $('downloadPdf').addEventListener('click', downloadPdf);
-  $('printReceipt').addEventListener('click', async () => { await saveReceiptToHistory(false); printReceipt(); });
+  $('printReceipt').addEventListener('click', downloadPdf);
   $('historySearch').addEventListener('input', renderHistory);
   $('historyFilter').addEventListener('change', renderHistory);
   $('exportHistory').addEventListener('click', exportHistory);
